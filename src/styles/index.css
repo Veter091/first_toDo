@@ -1,0 +1,393 @@
+@font-face {
+  font-family: "Kanit";
+  src: url("/src/assets/fonts/SpaceMono-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+    --color-dark: #252525;
+    --color-white: #F7F7F7;
+    --color-white-light: #C3C1E5;
+    --color-purple: #6C63FF;
+    --color-purple-hover: #534CC2;
+    
+
+    --font-size-text: 20px;
+    --font-size-text-title: 26px;
+
+    --border: 1px solid #6C63FF;
+    --border-radius: 10px;
+    --border-radius-button: 5px;
+    --border-radius-button-alternative: 50%;
+
+    --font-family: "Kanit";
+    --font-weight: 600;
+
+    --transition: 0.5s;
+}
+
+body {
+    background-color: var(--color-white);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight);
+    color: var(--color-dark);
+}
+
+h1 {
+    font-size: var(--font-size-text-title);
+
+}
+
+.header {
+    max-width: 750px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.todo-search {
+    display: flex;
+    gap: 20px;
+}
+
+.todo-head-input {
+    box-sizing: border-box;
+    width: 510px;
+    height: 38px;
+    outline: none;
+    border: var(--border);
+    border-radius: var(--border-radius-button);
+    padding: 10px;
+    background-image: url(/src/assets/images/Vector.svg);
+    background-repeat: no-repeat;
+    background-position: right 10px top 10px;
+    color: var(--color-purple);
+    font-size: var(--font-size-text);
+}
+
+.todo-head-input:focus {
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.3);
+}
+
+.todo-head-input::placeholder {
+    color: var(--color-white-light);
+}
+
+.select {
+    margin: 0 auto;
+    position: relative;
+    width: 170px;
+    background-color: var(--color-purple);
+    color: var(--color-white);
+    border-radius: var(--border-radius);
+}
+
+.select.active .select-body {
+    display: block;
+}
+
+.select-header {
+    height: 38px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    background: url(/src/assets/images/Check_mark.svg) no-repeat center right 10px;
+}
+
+.select-current {
+    font-size: var(--font-size-text);
+    padding: 10px;
+}
+
+
+.select-icon {
+    background: url(/src/assets/images/Check-mark_mini.svg) no-repeat;
+    margin-left: auto;
+}
+
+.select-body {
+    left: 0;
+    right: 0;
+    top: 100%;
+    position: absolute;
+    display: none;
+    border: var(--border);
+    border-radius: var(--border-radius);
+}
+
+.select-item {
+    cursor: pointer;
+    padding: 5px;
+    font-size: var(--font-size-text);
+    background-color: var(--color-white);
+    color: var(--color-purple);
+    border-radius: var(--border-radius);
+}
+
+.select-item:hover {
+    background-color: #D3D3D3;
+}
+
+.button-delete {
+    width: 110px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-purple);
+    color: var(--color-white);
+    font-size: var(--font-size-text);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.button-delete:hover {
+    background-color: var(--color-purple-hover);
+}
+
+.button-theme {
+    width: 40px;
+    height: 40px;
+    padding: 11px;
+    background-color: var(--color-purple);
+    border: var(--border);
+    border-radius: var(--border-radius-button);
+    background-image: url(/src/assets/images/Moon.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.button-theme:hover {
+    background-color: var(--color-purple-hover);
+    transition: var(--transition);
+}
+
+.container {
+    width: 520px;
+    margin: 0 auto;
+}
+
+.todo-point {
+    display: flex;
+    flex-direction: column;
+
+    font-size: var(--font-size-text);
+    font-weight: var(--font-weight);
+    
+}
+
+
+.todo-input-checkbox input[type='checkbox'] {
+    display: none;
+}
+
+.todo-input-checkbox {
+    display: flex;
+    margin-bottom: 30px;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer; 
+    border-bottom: var(--border);
+    padding-bottom: 15px;
+}
+
+.todo-input-checkbox.active {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.todo-input-checkbox .checkmark {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    background: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius-button);
+    position: relative;
+}
+
+.checkmark.active {
+    background: var(--color-purple) url(/src/assets/images/Check_mark.svg) no-repeat center;
+    text-decoration: line-through;
+}
+
+.edit,
+.delete {
+    display: none;
+    cursor: pointer;
+    /* margin-left: auto ; */
+}
+
+.todo-input-checkbox:hover .edit,
+.todo-input-checkbox:hover .delete {
+    display: inline-block;
+}
+
+.todo-input-checkbox.editing .edit,
+.todo-input-checkbox.editing .delete {
+    display: none;
+}
+
+.edit-input {
+    padding: 4px 8px;
+    border: none;
+    outline: none;
+    background-color: var(--color-white);
+    font-size: var(--font-size-text);
+    font-weight: var(--font-weight);
+    
+}
+
+.add-button {
+    position: fixed;
+    bottom: 50px;
+    right: 400px;
+    width: 50px;
+    height: 50px;
+    border: var(--border);
+    border-radius: var(--border-radius-button-alternative);
+    background-color: var(--color-purple);
+    background-image: url(/src/assets/images/Plus.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.add-button:hover {
+    background-color: var(--color-purple-hover);
+    transition: var(--transition);
+}
+
+.menu-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 500px;
+    margin: 0 auto;
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+    margin-top: 50px;
+    padding: 20px;
+}
+
+.menu-label input {
+    box-sizing: border-box;
+    width: 440px;
+    height: 38px;
+    outline: none;
+    border: var(--border);
+    border-radius: var(--border-radius-button);
+    padding: 10px;
+    color: var(--color-purple);
+    font-size: var(--font-size-text);
+}
+
+.menu-label input:focus {
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.3);
+}
+
+.menu-label input::placeholder {
+    color: var(--color-white-light);
+}
+
+.button-action {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 80px;   
+}
+
+.cancel {
+    width: 110px;
+    height: 40px;
+    color: var(--color-purple);
+    font-size: 18px;
+    border: var(--border);
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-button);
+    font-weight: var(--font-weight);    
+}
+
+.cancel:hover {
+    background-color: var(--color-purple);
+    color: var(--color-white);
+}
+
+.apply {
+    width: 110px;
+    background-color: var(--color-purple);
+    border: var(--border);
+    border-radius: var(--border-radius-button);
+    color: var(--color-white);
+    font-weight: var(--font-weight);
+    font-size: 18px;
+}
+
+.apply:hover {
+    background-color: var(--color-purple-hover);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.overlay:not(.active) .menu-action {
+    display: none;
+}
+
+.button-undo {
+    width: 135px;
+    height: 38px;
+    position: fixed;
+    bottom: 50px;
+    left: 410px;
+    border: var(--border);
+    border-radius: var(--border-radius-button);
+    font-size: var(--font-size-text);
+    background: var(--color-purple-hover) url(/src/assets/images/Arrow.svg) no-repeat center right 10px;
+    padding-right: 25px;
+    color: var(--color-white);
+}
+
+.button-undo span {
+
+}
+
+.button-undo:hover {
+    background-color: var(--color-purple);
+}
+
+.button-select {
+    width: 165px;
+    height: auto;
+    border: var(--border);
+    border-radius: var(--border-radius-button);
+    background-color: var(--color-white);
+    color: var(--color-purple);
+    font-size: var(--font-size-text);
+    outline: none;
+}
+
+.button-select:focus {
+    outline: none;
+}
+
+
+
+
